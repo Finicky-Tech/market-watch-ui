@@ -7,4 +7,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css',
 })
-export class Landing {}
+export class Landing {
+  readonly title = 'Welcome to Market Watch';
+}

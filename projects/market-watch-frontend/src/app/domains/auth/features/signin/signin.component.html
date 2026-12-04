@@ -1,8 +1,8 @@
 @if (authStore.isAuthenticated() && authStore.user()) {
   <section class="mx-auto w-full max-w-2xl">
     <div class="flex flex-col items-center gap-3 py-10 text-center" role="status">
-      <h2 class="text-xl font-semibold text-slate-900">Welcome {{ authStore.user() }}</h2>
-      <p class="max-w-sm text-slate-600">You are logged in as: {{ authStore.user() }}</p>
+      <h2 class="text-xl font-semibold text-ink">Welcome {{ authStore.user() }}</h2>
+      <p class="max-w-sm text-ink-muted">You are logged in as: {{ authStore.user() }}</p>
       <p>
         Add your home address to your profile
         <a routerLink="/dashboard/profile/addresses">from your dashboard</a>
@@ -10,7 +10,7 @@
       <button
         (click)="onSignOutClick()"
         type="button"
-        class="mt-2 rounded-md bg-slate-900 px-4 py-2 font-medium text-white"
+        class="mt-2 min-h-12 rounded-md bg-brand px-4 font-medium text-on-brand"
       >
         Sign out
       </button>
