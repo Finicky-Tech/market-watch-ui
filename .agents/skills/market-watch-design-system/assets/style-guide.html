@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Market Watch foundations style guide</title><style>
+:root{--color-bg-canvas:#faf9f6;--color-bg-surface:#ffffff;--color-bg-subtle:#f0ede6;--color-border-default:#ddd6cf;--color-border-strong:#8c847e;--color-text-primary:#1f1d1e;--color-text-secondary:#5c5759;--color-brand-primary:#752149;--color-brand-on-primary:#ffffff;--color-brand-subtle:#f3e7ed;--color-brand-on-subtle:#5e1839;
+--color-success-fg:#1b5e3a;--color-success-bg-subtle:#ebf5ef;--color-success-border:#a7d3ba;--color-success-solid:#1e6b43;--color-success-on-solid:#ffffff;
+--color-warning-fg:#7a4805;--color-warning-bg-subtle:#fdf3e3;--color-warning-border:#e8c48e;--color-warning-solid:#f5b841;--color-warning-on-solid:#1f1d1e;
+--color-error-fg:#9e1c24;--color-error-bg-subtle:#fceced;--color-error-border:#eab3b6;--color-error-solid:#b4232c;--color-error-on-solid:#ffffff;
+--color-info-fg:#1d4f7a;--color-info-bg-subtle:#ebf3fa;--color-info-border:#acc9e4;--color-info-solid:#235d8f;--color-info-on-solid:#ffffff;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
+--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--dur-1:100ms;--dur-2:150ms;--dur-3:200ms;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--color-bg-canvas:#181617;--color-bg-surface:#232022;--color-bg-subtle:#2e2a27;--color-border-default:#403a36;--color-border-strong:#8e8680;--color-text-primary:#f5f2f0;--color-text-secondary:#b5aeb1;--color-brand-primary:#e89bc0;--color-brand-on-primary:#181617;--color-brand-subtle:#3b2831;--color-brand-on-subtle:#f5b8d5;
+--color-success-fg:#7ad6a3;--color-success-bg-subtle:#192b22;--color-success-border:#2d5440;--color-success-solid:#68c793;--color-success-on-solid:#181617;
+--color-warning-fg:#f6c56b;--color-warning-bg-subtle:#2e2415;--color-warning-border:#5c4623;--color-warning-solid:#f0b954;--color-warning-on-solid:#181617;
+--color-error-fg:#f48c92;--color-error-bg-subtle:#301a1c;--color-error-border:#632f33;--color-error-solid:#e8747b;--color-error-on-solid:#181617;
+--color-info-fg:#85c1f2;--color-info-bg-subtle:#192633;--color-info-border:#2c4966;--color-info-solid:#74b4e8;--color-info-on-solid:#181617; color-scheme:dark}}
+:root[data-theme="dark"]{--color-bg-canvas:#181617;--color-bg-surface:#232022;--color-bg-subtle:#2e2a27;--color-border-default:#403a36;--color-border-strong:#8e8680;--color-text-primary:#f5f2f0;--color-text-secondary:#b5aeb1;--color-brand-primary:#e89bc0;--color-brand-on-primary:#181617;--color-brand-subtle:#3b2831;--color-brand-on-subtle:#f5b8d5;
+--color-success-fg:#7ad6a3;--color-success-bg-subtle:#192b22;--color-success-border:#2d5440;--color-success-solid:#68c793;--color-success-on-solid:#181617;
+--color-warning-fg:#f6c56b;--color-warning-bg-subtle:#2e2415;--color-warning-border:#5c4623;--color-warning-solid:#f0b954;--color-warning-on-solid:#181617;
+--color-error-fg:#f48c92;--color-error-bg-subtle:#301a1c;--color-error-border:#632f33;--color-error-solid:#e8747b;--color-error-on-solid:#181617;
+--color-info-fg:#85c1f2;--color-info-bg-subtle:#192633;--color-info-border:#2c4966;--color-info-solid:#74b4e8;--color-info-on-solid:#181617; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){:root{--dur-1:0ms;--dur-2:0ms;--dur-3:0ms}}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--color-bg-canvas);color:var(--color-text-primary);font:1rem/1.55 system-ui,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+:focus-visible{outline:3px solid var(--color-brand-primary);outline-offset:2px}
+.bar{height:10px;background:var(--color-brand-primary)}
+.awn{height:14px;background:conic-gradient(from -45deg at 50% 100%,var(--color-brand-primary) 0 90deg,transparent 90deg) 0 0/28px 14px}
+main{max-width:60rem;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-12)}
+h1{font-size:1.75rem;line-height:1.2;margin:var(--space-4) 0 var(--space-2)}
+h2{font-size:1.375rem;line-height:1.25;margin:var(--space-12) 0 var(--space-2);padding-top:var(--space-4);border-top:1px solid var(--color-border-default)}
+h3{font-size:1rem;margin:var(--space-4) 0 var(--space-2)}
+p{max-width:44rem;margin:0 0 var(--space-3)}
+.sub{color:var(--color-text-secondary)}
+code,.tk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;margin:var(--space-4) 0;padding:var(--space-3) var(--space-4);background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-md)}
+.btn{min-height:44px;padding:0 var(--space-4);border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg-surface);color:var(--color-text-primary);font:inherit;font-weight:600;cursor:pointer}
+.btn.pri{min-height:48px;background:var(--color-brand-primary);color:var(--color-brand-on-primary);border-color:var(--color-brand-primary)}
+.btn.pri:hover{background:var(--color-brand-on-subtle)}
+.btn:disabled{opacity:.6}
+label{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px}
+input[type=range]{width:9rem;accent-color:var(--color-brand-primary)}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--color-brand-primary)}
+input[type=text]{min-height:44px;padding:0 var(--space-3);font:inherit;color:var(--color-text-primary);background:var(--color-bg-surface);border:2px solid var(--color-border-strong);border-radius:var(--radius-md)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:var(--space-3)}
+.sw{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-md);overflow:hidden}
+.sw i{display:block;height:3.25rem;border-bottom:1px solid var(--color-border-default)}
+.sw b,.sw span{display:block;padding:2px var(--space-3)}
+.sw b{padding-top:var(--space-2);font-weight:600;word-break:break-all}
+.sw span{padding-bottom:var(--space-2);color:var(--color-text-secondary)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:34rem}
+th,td{text-align:left;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--color-border-default);vertical-align:middle}
+th{background:var(--color-bg-subtle);font-weight:600}
+.smp{display:inline-block;min-width:3rem;padding:2px var(--space-3);border-radius:var(--radius-sm);border:1px solid var(--color-border-default);font-weight:700;text-align:center}
+.bd{font-weight:700}
+.tile{padding:var(--space-4);border-radius:var(--radius-md);border:1px solid}
+.tile p{margin:0 0 var(--space-3)}
+.sol{display:inline-block;padding:4px var(--space-3);border-radius:var(--radius-sm);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border-radius:999px;border:1px solid;font-weight:600}
+.chip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:var(--space-4)}
+.price{font-size:1.375rem;font-weight:700}
+.tab .price{font-variant-numeric:tabular-nums}
+.pl{display:grid;grid-template-columns:1fr auto;gap:var(--space-2) var(--space-6);max-width:22rem}
+.pl .price{text-align:right}
+.bar2{height:var(--space-4);background:var(--color-brand-primary);border-radius:2px;margin:var(--space-1) 0}
+.tg{outline:2px dashed var(--color-border-strong);outline-offset:3px}
+.sh{width:5rem;height:5rem;background:var(--color-brand-subtle);border:2px solid var(--color-brand-primary)}
+.trk{position:relative;height:2.5rem;background:var(--color-bg-subtle);border-radius:999px;margin:var(--space-3) 0;max-width:30rem}
+.dot{position:absolute;left:4px;top:4px;width:2rem;height:2rem;border-radius:50%;background:var(--color-brand-primary);transition:left var(--d,150ms) ease-out}
+.trk.go .dot{left:calc(100% - 2rem - 4px)}
+.warn{font-weight:600}
+</style></head><body>
+<div class="bar"></div><div class="awn" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 12.5l1.8 1.8 3-3.6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+</defs></svg>
+<main>
+<h1>Market Watch foundations style guide</h1>
+<p>Colour, type, space and motion as they will work in the app. Switch the theme, change the text size and try the checks yourself. The colour values come from the colour direction document and are not redefined here.</p>
+<div class="ctl" role="group" aria-label="Page controls">
+<button class="btn" id="th" type="button"></button>
+<label>Text size <input type="range" id="ts" min="100" max="150" value="100" step="10"> <span id="tv">100%</span></label>
+</div>
+
+<h2 id="colour">Colour</h2>
+<p>Plum carries brand, actions and focus. Warm neutrals make up most of the screen. Each fill has a matching colour for text that sits on it.</p>
+<div id="sw"></div>
+
+<h2 id="contrast">Contrast checks</h2>
+<p>Ratios are measured live for the current theme. Text needs 4.5:1. Control edges and icons need 3:1.</p>
+<div class="scroll"><table><thead><tr><th>Sample</th><th>Pairing</th><th>Ratio</th><th>Result</th></tr></thead><tbody id="ct"></tbody></table></div>
+<p class="sub" style="margin-top:var(--space-3)">The default divider is decorative only. Form controls use the strong border.</p>
+
+<h2 id="status">Status colours</h2>
+<div class="grid" id="st"></div>
+
+<h2 id="sync">Sync and estimate states</h2>
+<p>Sync states reuse the status colours. Each carries an icon and a label, so meaning never depends on colour. The estimate marker is neutral and always uses the word.</p>
+<div class="row" id="sy"></div>
+
+<h2 id="type">Type</h2>
+<p>The font is not chosen yet, so this page uses your device’s own font. Any font adopted must show every character below without falling back, and must keep prices aligned.</p>
+<div class="card">
+<div style="font-size:1.75rem;font-weight:700;line-height:1.2">Fresh tomatoes at Mile 12</div>
+<p style="margin-top:var(--space-2)">Paid for one basket on 4 December. Body text is 16px and grows with the text size setting.</p>
+<p class="sub" style="font-size:.875rem">Small text is 14px, used for hints and dates.</p>
+<div class="price">₦4,500.00</div>
+</div>
+<h3>Price alignment</h3>
+<label><input type="checkbox" id="tb"> Tabular figures</label>
+<div class="card" id="pc" style="max-width:26rem"><div class="pl"><span>Tomatoes</span><span class="price">₦4,500.00</span><span>Rice, one derica</span><span class="price">₦1,111.50</span><span>Garri, one paint</span><span class="price">₦10,000.00</span></div></div>
+<h3>Character check</h3>
+<div class="card" lang="yo">
+<p style="margin:0 0 var(--space-2)">Yorùbá: Ẹ káàbọ̀, ọ̀rẹ́ mi. Ṣé o ti ra ẹ̀fọ́?</p>
+<p style="margin:0 0 var(--space-2)" lang="ig">Igbo: Ị dị mma? Ụlọ ahịa ọhụrụ dị n’ebe a.</p>
+<p style="margin:0 0 var(--space-2)" lang="ha">Hausa: Ɓaɓɓake, ɗan ƙasa, ƙaramar kasuwa.</p>
+<p style="margin:0">Naira: ₦0 ₦12,500.00 ₦1,000,000</p>
+</div>
+<h3>Longer text</h3>
+<p>Text in other languages can run longer. Layouts must grow without clipping.</p>
+<label><input type="checkbox" id="lt"> Show longer labels</label>
+<div class="card row" style="max-width:26rem"><button class="btn pri" type="button" id="lb">Confirm price</button><span class="chip" style="border-color:var(--color-border-strong)" id="lc">Estimate</span></div>
+
+<h2 id="space">Space and targets</h2>
+<p>A 4px grid. Any tappable control is at least 44px, above the AA minimum of 24px, and primary actions are 48px.</p>
+<div id="sp" style="max-width:30rem"></div>
+<div class="row" style="margin-top:var(--space-4)">
+<button class="btn tg" type="button" style="min-height:24px;padding:0 var(--space-2)">24px, minimum only</button>
+<button class="btn tg" type="button">44px control</button>
+<button class="btn pri tg" type="button">48px primary</button>
+</div>
+
+<h2 id="shape">Shape</h2>
+<div class="row"><div class="sh" style="border-radius:var(--radius-sm)"></div><div class="sh" style="border-radius:var(--radius-md)"></div><div class="sh" style="border-radius:var(--radius-lg)"></div><div class="sh" style="border-radius:999px"></div></div>
+<p class="sub" style="margin-top:var(--space-2)">Small 6px, medium 10px, large 16px and full. These are starting values.</p>
+
+<h2 id="motion">Motion and focus</h2>
+<p>Motion is short and only explains a change. Choose a speed and press play.</p>
+<div class="row" role="radiogroup" aria-label="Speed">
+<label><input type="radio" name="d" value="var(--dur-1)"> 100ms</label>
+<label><input type="radio" name="d" value="var(--dur-2)" checked> 150ms</label>
+<label><input type="radio" name="d" value="var(--dur-3)"> 200ms</label>
+<button class="btn" id="pl" type="button">Play</button>
+</div>
+<div class="trk" id="tk"><div class="dot"></div></div>
+<p class="warn" id="rm" hidden>Your device asks for reduced motion, so movement is off.</p>
+<h3>Focus</h3>
+<p>Press Tab to move through these. The focus ring is plum in light and soft plum in dark.</p>
+<div class="row"><input type="text" aria-label="Sample input" placeholder="Sample input"><button class="btn" type="button">Secondary</button><button class="btn pri" type="button">Primary</button></div>
+</main>
+<script>
+const R=document.documentElement,$=s=>document.querySelector(s);
+const val=n=>getComputedStyle(R).getPropertyValue('--color-'+n).trim();
+const lum=h=>{h=h.replace('#','');const c=[0,2,4].map(i=>{const x=parseInt(h.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const groups=[['Surfaces and borders',['bg-canvas','bg-surface','bg-subtle','border-default','border-strong']],['Text',['text-primary','text-secondary']],['Brand',['brand-primary','brand-on-primary','brand-subtle','brand-on-subtle']]];
+$('#sw').innerHTML=groups.map(g=>'<h3>'+g[0]+'</h3><div class="grid">'+g[1].map(t=>'<div class="sw"><i style="background:var(--color-'+t+')"></i><b class="tk">--color-'+t+'</b><span class="tk" data-v="'+t+'"></span></div>').join('')+'</div>').join('');
+const S=['success','warning','error','info'];
+const pairs=[['text-primary','bg-canvas',4.5,'Body text on canvas'],['text-secondary','bg-subtle',4.5,'Supporting text on wells'],['brand-primary','bg-canvas',4.5,'Links on canvas'],['brand-on-primary','brand-primary',4.5,'Text on primary buttons'],['brand-on-subtle','brand-subtle',4.5,'Text on active navigation'],['border-strong','bg-canvas',3,'Input edge on canvas'],['border-strong','bg-surface',3,'Input edge on cards'],['border-default','bg-canvas',0,'Divider on canvas']];
+S.forEach(s=>{pairs.push([s+'-fg',s+'-bg-subtle',4.5,cap(s)+' text on tint']);pairs.push([s+'-on-solid',s+'-solid',4.5,cap(s)+' text on solid fill'])});
+$('#st').innerHTML=[['success','Saved','Your price is on the list.'],['warning','Check this price','This is higher than usual here.'],['error','Could not save','Check your details and try again.'],['info','Saved on this phone','It will sync when you are online.']].map(t=>'<div class="tile" style="background:var(--color-'+t[0]+'-bg-subtle);border-color:var(--color-'+t[0]+'-border);color:var(--color-'+t[0]+'-fg)"><p><b>'+t[1]+'</b><br>'+t[2]+'</p><span class="sol" style="background:var(--color-'+t[0]+'-solid);color:var(--color-'+t[0]+'-on-solid)">'+cap(t[0])+'</span></div>').join('');
+const ic=(i)=>'<svg aria-hidden="true"><use href="#i-'+i+'"/></svg>';
+$('#sy').innerHTML=[['info','Saved on your phone','phone'],['warning','Waiting to sync','clock'],['success','Synced','check'],['error','Sync failed','alert']].map(c=>'<span class="chip" style="background:var(--color-'+c[0]+'-bg-subtle);color:var(--color-'+c[0]+'-fg);border-color:var(--color-'+c[0]+'-border)">'+ic(c[2])+c[1]+'</span>').join('')+'<span class="chip" style="background:var(--color-bg-subtle);color:var(--color-text-primary);border-color:var(--color-border-strong)">≈ Estimate</span>';
+$('#sp').innerHTML=[[1,4],[2,8],[3,12],[4,16],[6,24],[8,32],[12,48]].map(s=>'<div><span class="tk">--space-'+s[0]+': '+s[1]+'px</span><div class="bar2" style="width:var(--space-'+s[0]+')"></div></div>').join('');
+function render(){
+ document.querySelectorAll('[data-v]').forEach(e=>e.textContent=val(e.dataset.v).toUpperCase());
+ $('#ct').innerHTML=pairs.map(p=>{const f=val(p[0]),b=val(p[1]),r=ratio(f,b);const res=p[2]===0?'Decorative only':(r>=p[2]?'Pass':'Fail')+' ('+p[2]+':1)';return '<tr><td><span class="smp" style="color:var(--color-'+p[0]+');background:var(--color-'+p[1]+')">Aa</span></td><td>'+p[3]+'<br><span class="tk sub">'+p[0]+' on '+p[1]+'</span></td><td>'+r.toFixed(2)+':1</td><td class="bd">'+res+'</td></tr>'}).join('');
+ const dk=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ $('#th').textContent=dk?'Theme: dark. Switch to light':'Theme: light. Switch to dark';
+ $('#th').dataset.dk=dk?1:0;
+}
+$('#th').onclick=()=>{R.dataset.theme=$('#th').dataset.dk==='1'?'light':'dark';render()};
+$('#ts').oninput=e=>{R.style.fontSize=e.target.value+'%';$('#tv').textContent=e.target.value+'%'};
+$('#tb').onchange=e=>$('#pc').classList.toggle('tab',e.target.checked);
+$('#lt').onchange=e=>{$('#lb').textContent=e.target.checked?'Confirm what you paid today':'Confirm price';$('#lc').textContent=e.target.checked?'Estimate based on last week':'Estimate'};
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;$('#rm').hidden=!rm;
+$('#pl').onclick=()=>{const d=document.querySelector('input[name=d]:checked').value;$('#tk').style.setProperty('--d','var('+d.slice(4,-1)+')'.replace('var(var(','var('));$('#tk').classList.toggle('go')};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!R.dataset.theme)render()});
+render();
+</script></body></html>

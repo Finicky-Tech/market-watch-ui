@@ -1,0 +1,127 @@
+<footer class="border-t border-line bg-subtle text-ink">
+  <div
+    class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-2 lg:grid-cols-5"
+  >
+    <div class="flex flex-col gap-3">
+      <a
+        href="#top"
+        (click)="navigateToSection('top')"
+        class="inline-flex min-h-12 items-center font-bold text-title text-ink"
+      >
+        Market Watch
+      </a>
+      <p class="max-w-prose text-base leading-relaxed text-ink-muted">
+        Market Watch helps Nigerian households plan market shopping and see real food
+        prices.
+      </p>
+    </div>
+
+    <nav aria-label="Footer quick links" class="flex flex-col items-start">
+      <h2 class="mb-2 text-base font-semibold">Quick Links</h2>
+      <a
+        href="#how-it-works"
+        (click)="navigateToSection('how-it-works')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        How it works
+      </a>
+      <a
+        href="#features"
+        (click)="navigateToSection('features')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        Features
+      </a>
+      <a
+        href="#faqs"
+        (click)="navigateToSection('faqs')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        FAQs
+      </a>
+      <a
+        href="#what-are-price-confirmations"
+        (click)="navigateToSection('what-are-price-confirmations')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        What are price confirmations
+      </a>
+      <a
+        href="#why-trust-the-prices"
+        (click)="navigateToSection('why-trust-the-prices')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        Why trust the prices
+      </a>
+    </nav>
+
+    <nav aria-label="Footer product" class="flex flex-col items-start">
+      <h2 class="mb-2 text-base font-semibold">Product</h2>
+      <a
+        href="#feature-market-list"
+        (click)="navigateToSection('feature-market-list')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        Market list
+      </a>
+      <a
+        href="#feature-bucket"
+        (click)="navigateToSection('feature-bucket')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        Bucket
+      </a>
+      <a
+        href="#feature-local-units"
+        (click)="navigateToSection('feature-local-units')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        Local units
+      </a>
+      <a
+        href="#feature-crowd-prices"
+        (click)="navigateToSection('feature-crowd-prices')"
+        class="inline-flex min-h-12 items-center text-ink"
+      >
+        Crowd prices
+      </a>
+    </nav>
+
+    <nav aria-label="Footer legal" class="flex flex-col items-start">
+      <h2 class="mb-2 text-base font-semibold">Legal</h2>
+      <a href="/privacy" class="inline-flex min-h-12 items-center text-ink"
+        >Privacy Policy</a
+      >
+      <a href="/terms" class="inline-flex min-h-12 items-center text-ink">Terms</a>
+    </nav>
+
+    <section aria-labelledby="footer-company-heading" class="flex flex-col items-start">
+      <h2 id="footer-company-heading" class="mb-2 text-base font-semibold">Company</h2>
+      <p class="inline-flex min-h-12 items-center">Finicky Technologies Ltd</p>
+      <div class="mt-2">
+        <p class="text-sm font-semibold text-ink-muted">Email</p>
+        <a
+          href="mailto:admin@finickytech.com"
+          class="inline-flex min-h-12 items-center text-ink"
+        >
+          admin@finickytech.com
+        </a>
+      </div>
+      <div class="mt-2">
+        <a
+          href="https://wa.me/message/E554LMPV46OKM1"
+          class="inline-flex min-h-12 items-center text-ink"
+        >
+          Contact us on WhatsApp
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-col gap-2 border-t border-line px-4 py-4 text-sm text-ink-muted sm:px-6 md:flex-row md:items-center md:justify-between"
+  >
+    <p>© 2026 Finicky Technologies Ltd. All rights reserved.</p>
+    <p>Last updated: {{ lastUpdated }}</p>
+  </div>
+</footer>
