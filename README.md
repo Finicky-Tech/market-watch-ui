@@ -78,6 +78,20 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+### Landing page application
+
+The public landing page and the signed-in application are separate Angular projects:
+
+```bash
+ng serve landing-page
+ng build landing-page
+```
+
+The landing page's account links use `marketWatchAppOrigin` from
+`projects/landing-page/src/environments/environment.ts`. Development builds replace it
+with the value in `environment.development.ts`. The application project redirects `/`
+to `/auth/signin`.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
