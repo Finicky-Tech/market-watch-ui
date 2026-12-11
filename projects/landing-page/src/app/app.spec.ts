@@ -22,7 +22,26 @@ describe('App', () => {
     const harness = await RouterTestingHarness.create('/');
 
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
-      'Welcome to Market Watch',
+      'Know what food costs before you leave for the market',
+    );
+  });
+
+  it('should show legal pages as pending and keep them out of search results', async () => {
+    const harness = await RouterTestingHarness.create('/privacy');
+
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
+      'Privacy Policy',
+    );
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
+      'noindex, nofollow',
+    );
+  });
+
+  it('should show a branded not-found page for unknown routes', async () => {
+    const harness = await RouterTestingHarness.create('/does-not-exist');
+
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
+      'Page not found',
     );
   });
 });
