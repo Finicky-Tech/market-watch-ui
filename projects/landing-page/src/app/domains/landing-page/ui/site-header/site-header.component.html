@@ -1,0 +1,129 @@
+<header
+  class="sticky top-0 z-40 border-b border-line bg-canvas"
+>
+  <div
+    class="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-1 px-2 sm:px-6"
+  >
+    <a
+      href="#top"
+      aria-label="Market Watch home"
+      (click)="navigateToSection('top')"
+      class="inline-flex min-h-12 shrink-0 items-center gap-2 font-semibold text-ink"
+    >
+      <span aria-hidden="true" class="brand-symbol text-base font-bold">MW</span>
+      <span class="brand-wordmark text-base font-bold">Market Watch</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
+      <a
+        href="#how-it-works"
+        (click)="navigateToSection('how-it-works')"
+        class="inline-flex min-h-12 items-center rounded-md px-3 font-medium text-ink transition-colors duration-150 hover:bg-subtle motion-reduce:transition-none"
+      >
+        How it works
+      </a>
+      <a
+        href="#features"
+        (click)="navigateToSection('features')"
+        class="inline-flex min-h-12 items-center rounded-md px-3 font-medium text-ink transition-colors duration-150 hover:bg-subtle motion-reduce:transition-none"
+      >
+        Features
+      </a>
+      <a
+        href="#faqs"
+        (click)="navigateToSection('faqs')"
+        class="inline-flex min-h-12 items-center rounded-md px-3 font-medium text-ink transition-colors duration-150 hover:bg-subtle motion-reduce:transition-none"
+      >
+        FAQs
+      </a>
+      <a
+        [href]="signUpUrl()"
+        class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 hover:bg-on-brand-tint motion-reduce:transition-none"
+      >
+        Create Free Account
+      </a>
+    </nav>
+
+    <div class="ml-auto flex items-center lg:hidden">
+      <button
+        #menuTrigger
+        type="button"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="openMenu()"
+        class="inline-flex size-12 shrink-0 items-center justify-center rounded-md border border-line-strong bg-surface text-ink"
+      >
+        <svg
+          aria-hidden="true"
+          class="size-5 fill-none stroke-current stroke-2"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+@if (menuOpen()) {
+  <div
+    id="mobile-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Main menu"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    (keydown.escape)="closeMenu()"
+    class="fixed inset-0 z-50 flex min-h-screen flex-col bg-canvas p-4 text-ink sm:p-6 lg:hidden"
+  >
+    <div class="flex min-h-12 items-center justify-between gap-4">
+      <span class="text-title font-bold">Market Watch</span>
+      <button
+        type="button"
+        aria-label="Close menu"
+        (click)="closeMenu()"
+        class="inline-flex size-12 items-center justify-center rounded-md border border-line-strong bg-surface text-ink"
+      >
+        <svg
+          aria-hidden="true"
+          class="size-5 fill-none stroke-current stroke-2"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label="Main" class="mt-8 flex flex-col gap-2">
+      <a
+        href="#how-it-works"
+        (click)="navigateToSection('how-it-works')"
+        class="inline-flex min-h-12 items-center rounded-md px-3 font-semibold text-ink"
+      >
+        How it works
+      </a>
+      <a
+        href="#features"
+        (click)="navigateToSection('features')"
+        class="inline-flex min-h-12 items-center rounded-md px-3 font-semibold text-ink"
+      >
+        Features
+      </a>
+      <a
+        href="#faqs"
+        (click)="navigateToSection('faqs')"
+        class="inline-flex min-h-12 items-center rounded-md px-3 font-semibold text-ink"
+      >
+        FAQs
+      </a>
+      <a
+        [href]="signUpUrl()"
+        (click)="closeMenu(false)"
+        class="mt-2 inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand"
+      >
+        Create Free Account
+      </a>
+    </nav>
+  </div>
+}
