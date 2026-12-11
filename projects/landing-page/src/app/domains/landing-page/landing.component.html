@@ -1,56 +1,277 @@
-<main class="grid min-h-screen place-items-center bg-canvas px-4 py-8 text-ink sm:py-12">
+<!-- Site header -->
+<app-site-header
+  [signUpUrl]="signUpUrl"
+  (sectionNavigate)="focusSection($event)"
+/>
+
+<main class="bg-canvas text-ink">
+  <!-- Hero -->
   <section
-    aria-labelledby="landing-title"
-    class="w-full max-w-2xl rounded-lg border border-line bg-surface p-6 sm:p-8 lg:p-12"
+    id="top"
+    aria-labelledby="hero-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-canvas px-4 py-8 sm:px-6 sm:py-12"
   >
-    <span
-      class="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-tint px-4 text-sm font-semibold text-on-brand-tint"
+    <div
+      class="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col justify-center"
     >
-      <svg
-        aria-hidden="true"
-        class="size-5 fill-none stroke-current stroke-2"
-        viewBox="0 0 24 24"
+      <div class="max-w-3xl">
+        <h1 id="hero-heading" tabindex="-1" class="text-heading font-bold">
+          {{ title }}
+        </h1>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
+          Market Watch is an expense tracker that helps Nigerian households plan market
+          shopping trips and track food prices within their area.
+        </p>
+        <div
+          class="mt-6 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4"
+        >
+          <a
+            [href]="signUpUrl"
+            class="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 hover:bg-on-brand-tint motion-reduce:transition-none sm:w-auto"
+          >
+            Create Free Account
+          </a>
+          <a
+            href="#how-it-works"
+            (click)="focusSection('how-it-works')"
+            class="inline-flex min-h-12 items-center rounded-md px-3 font-semibold text-brand transition-colors duration-150 hover:bg-brand-tint motion-reduce:transition-none"
+          >
+            See how it works
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is Market Watch -->
+  <section
+    id="what-is-market-watch"
+    aria-labelledby="what-is-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-surface px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="mx-auto w-full max-w-6xl">
+      <div class="max-w-3xl">
+        <h2 id="what-is-heading" tabindex="-1" class="text-title font-bold">
+          What is Market Watch?
+        </h2>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
+          Market Watch is a food expense tracker for Nigerian households. It allows users
+          plan and organise their market shopping trips as well as monitor prices for food
+          they buy regularly.
+        </p>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
+          When you buy, you confirm the price you paid. Your confirmation helps every
+          other household stay updated of food prices within their locality.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section
+    id="how-it-works"
+    aria-labelledby="how-it-works-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-canvas px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="mx-auto w-full max-w-6xl">
+      <h2 id="how-it-works-heading" tabindex="-1" class="text-title font-bold">
+        How does Market Watch work?
+      </h2>
+      <ol class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        @for (step of howItWorksSteps; track step.title; let index = $index) {
+          <li class="rounded-lg border border-line bg-surface p-4">
+            <p class="text-sm font-semibold text-brand">Step {{ index + 1 }}</p>
+            <h3 class="mt-2 text-base font-semibold">{{ step.title }}</h3>
+            <p class="mt-2 text-base leading-relaxed text-ink-muted">
+              {{ step.description }}
+            </p>
+          </li>
+        }
+      </ol>
+      <div
+        class="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4"
       >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M4 19V5m0 14h16M8 15l4-4 3 2 5-6"
-        />
-      </svg>
-      Food spending, made simpler
-    </span>
+        <p class="text-base font-semibold">Ready to try it?</p>
+        <a
+          [href]="signUpUrl"
+          class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 hover:bg-on-brand-tint motion-reduce:transition-none"
+        >
+          Create Free Account
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <h1 id="landing-title" class="mt-6 text-heading font-bold">
-      {{ title }}
-    </h1>
-    <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
-      A digital tool that makes it easy to track your household expense on food.
-    </p>
+  <!-- Features -->
+  <section
+    id="features"
+    aria-labelledby="features-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-surface px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="mx-auto w-full max-w-6xl">
+      <h2 id="features-heading" tabindex="-1" class="text-title font-bold">
+        What can you do with Market Watch?
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">
+        Market Watch gives you four tools to plan, shop and compare.
+      </p>
 
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        @for (feature of features; track feature.id) {
+          <article
+            [id]="feature.id"
+            [attr.aria-labelledby]="feature.id + '-heading'"
+            tabindex="-1"
+            class="scroll-mt-24 rounded-lg border border-line bg-canvas p-4 sm:p-6"
+          >
+            <h3 [id]="feature.id + '-heading'" tabindex="-1" class="text-title font-bold">
+              {{ feature.title }}
+            </h3>
+            <p class="mt-3 max-w-prose text-base leading-relaxed text-ink-muted">
+              {{ feature.description }}
+            </p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Price confirmations -->
+  <section
+    id="what-are-price-confirmations"
+    aria-labelledby="confirmations-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-canvas px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="mx-auto w-full max-w-6xl">
+      <div class="max-w-3xl">
+        <h2 id="confirmations-heading" tabindex="-1" class="text-title font-bold">
+          What are price confirmations?
+        </h2>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
+          A price confirmation is a point in time record of price paid for a food item, in a specified quantity
+          at a designated shopping location. Confirmations are how Market Watch learns what food really costs,
+          market by market.
+        </p>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
+          You do not need to be at the market to confirm a price. You can do it after you
+          get home.
+        </p>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
+          Every confirmation you make helps you and other households within your area see
+          the latest prices for everyday food items.
+        </p>
+        <a
+          [href]="signUpUrl"
+          class="mt-4 inline-flex min-h-12 items-center rounded-md px-3 font-semibold text-brand transition-colors duration-150 hover:bg-brand-tint motion-reduce:transition-none"
+        >
+          Create Free Account
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust in prices -->
+  <section
+    id="why-trust-the-prices"
+    aria-labelledby="trust-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-surface px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="mx-auto w-full max-w-6xl">
+      <h2 id="trust-heading" tabindex="-1" class="text-title font-bold">
+        Why can you trust the prices?
+      </h2>
+      <p class="mt-3 max-w-prose text-base leading-relaxed text-ink-muted">
+        Market Watch prices come from households that bought the item. We do not guess
+        them.
+      </p>
+      <ul class="mt-6 grid gap-4 lg:grid-cols-3">
+        @for (point of trustPoints; track point.title) {
+          <li class="rounded-lg border border-line bg-canvas p-4">
+            <h3 class="text-base font-semibold">{{ point.title }}</h3>
+            <p class="mt-2 text-base leading-relaxed text-ink-muted">
+              {{ point.description }}
+            </p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Frequently asked questions -->
+  <section
+    id="faqs"
+    aria-labelledby="faqs-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-canvas px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="mx-auto w-full max-w-6xl">
+      <h2 id="faqs-heading" tabindex="-1" class="text-title font-bold">
+        Frequently asked questions
+      </h2>
+      <div class="mt-6 flex flex-col gap-3">
+        @for (faq of faqs; track faq.question; let index = $index) {
+          <details
+            [attr.open]="index === 0 ? '' : null"
+            class="rounded-md border border-line bg-surface p-4"
+          >
+            <summary
+              class="flex min-h-12 cursor-pointer items-center justify-between gap-4 font-semibold text-ink"
+            >
+              {{ faq.question }}
+              <svg
+                aria-hidden="true"
+                class="size-5 shrink-0 fill-none stroke-current stroke-2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 5v14m-7-7h14"
+                />
+              </svg>
+            </summary>
+            <p class="pt-3 text-base leading-relaxed text-ink-muted">
+              {{ faq.answer }}
+            </p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Get started -->
+  <section
+    id="get-started"
+    aria-labelledby="get-started-heading"
+    tabindex="-1"
+    class="scroll-mt-24 bg-brand-tint px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 text-center">
+      <h2
+        id="get-started-heading"
+        tabindex="-1"
+        class="text-title font-bold text-on-brand-tint"
+      >
+        Start planning your next market trip
+      </h2>
+      <p class="max-w-prose text-base leading-relaxed text-on-brand-tint">
+        Create your free account, fill your bucket and make your first market list.
+      </p>
       <a
         [href]="signUpUrl"
-        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 hover:bg-on-brand-tint motion-reduce:transition-none"
+        class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 hover:bg-on-brand-tint motion-reduce:transition-none"
       >
-        Create your account
-        <svg
-          aria-hidden="true"
-          class="size-5 fill-none stroke-current stroke-2"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M5 12h14m-6-6 6 6-6 6"
-          />
-        </svg>
-      </a>
-      <a
-        [href]="signInUrl"
-        class="inline-flex min-h-11 items-center justify-center rounded-md border border-line-strong bg-surface px-4 font-semibold text-ink transition-colors duration-150 hover:bg-subtle motion-reduce:transition-none"
-      >
-        Sign in
+        Create Free Account
       </a>
     </div>
   </section>
 </main>
+
+<!-- Site footer -->
+<app-site-footer (sectionNavigate)="focusSection($event)" />
