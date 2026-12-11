@@ -11,7 +11,11 @@
         class="size-5 fill-none stroke-current stroke-2"
         viewBox="0 0 24 24"
       >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 15l4-4 3 2 5-6" />
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4 19V5m0 14h16M8 15l4-4 3 2 5-6"
+        />
       </svg>
       Food spending, made simpler
     </span>
@@ -25,7 +29,7 @@
 
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <a
-        routerLink="/auth/signup"
+        [href]="signUpUrl"
         class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 hover:bg-on-brand-tint motion-reduce:transition-none"
       >
         Create your account
@@ -34,11 +38,15 @@
           class="size-5 fill-none stroke-current stroke-2"
           viewBox="0 0 24 24"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 12h14m-6-6 6 6-6 6"
+          />
         </svg>
       </a>
       <a
-        routerLink="/auth/signin"
+        [href]="signInUrl"
         class="inline-flex min-h-11 items-center justify-center rounded-md border border-line-strong bg-surface px-4 font-semibold text-ink transition-colors duration-150 hover:bg-subtle motion-reduce:transition-none"
       >
         Sign in
