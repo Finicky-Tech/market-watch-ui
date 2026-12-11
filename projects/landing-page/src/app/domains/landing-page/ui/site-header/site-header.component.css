@@ -1,0 +1,11 @@
+@media (width < 22.5rem) {
+  .brand-wordmark {
+    display: none;
+  }
+}
+
+@media (width >= 22.5rem) {
+  .brand-symbol {
+    display: none;
+  }
+}

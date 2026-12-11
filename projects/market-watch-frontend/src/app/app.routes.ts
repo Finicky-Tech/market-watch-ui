@@ -3,11 +3,8 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Market Watch | Create & Track Your Personal Feeding Budget',
-    loadComponent: () =>
-      import('./domains/landing/feature/landing-page/landing.component').then(
-        (module) => module.Landing,
-      ),
+    pathMatch: 'full',
+    redirectTo: 'auth/signin',
   },
   {
     path: 'auth',

@@ -30,6 +30,12 @@
     },
     {
       "path": "./projects/market-watch-frontend/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/landing-page/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/landing-page/tsconfig.spec.json"
     }
   ]
 }
