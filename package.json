@@ -12,8 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:frontend": "prettier --write projects/market-watch-frontend",
-    "format:frontend:check": "prettier --check projects/market-watch-frontend",
-    "serve:ssr:landing-page": "bun dist/landing-page/server/server.mjs"
+    "format:frontend:check": "prettier --check projects/market-watch-frontend"
   },
   "private": true,
   "packageManager": "bun@1.3.14",
@@ -31,7 +30,6 @@
     "@ngrx/operators": "^22.0.1",
     "@ngrx/signals": "^22.0.1",
     "@ngrx/store": "^22.0.1",
-    "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -47,7 +45,6 @@
     "@softarc/eslint-plugin-sheriff": "^0.19.6",
     "@softarc/sheriff-core": "^0.19.6",
     "@tailwindcss/postcss": "^4.1.12",
-    "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",
     "angular-eslint": "^22.0.0",
     "eslint": "^10.5.0",

@@ -57,7 +57,9 @@
             "styles": [
               "projects/market-watch-frontend/src/material-theme.scss",
               "projects/market-watch-frontend/src/styles.css"
-            ]
+            ],
+            "server": "projects/market-watch-frontend/src/main.server.ts",
+            "outputMode": "static"
           },
           "configurations": {
             "production": {
@@ -134,7 +136,12 @@
                 "input": "projects/landing-page/public"
               }
             ],
-            "styles": ["projects/landing-page/src/styles.css"]
+            "styles": ["projects/landing-page/src/styles.css"],
+            "server": "projects/landing-page/src/main.server.ts",
+            "outputMode": "static",
+            "security": {
+              "allowedHosts": []
+            }
           },
           "configurations": {
             "production": {

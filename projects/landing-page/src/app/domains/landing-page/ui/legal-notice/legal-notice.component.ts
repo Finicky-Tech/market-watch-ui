@@ -41,7 +41,7 @@ export class LegalNotice {
     if (!canonical) {
       canonical = this.document.createElement('link');
       canonical.rel = 'canonical';
-      this.document.head.append(canonical);
+      this.document.head.appendChild(canonical);
     }
 
     canonical.href = pageUrl;

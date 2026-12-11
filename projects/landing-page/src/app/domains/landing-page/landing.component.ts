@@ -83,7 +83,7 @@ export class Landing {
     if (!canonical) {
       canonical = this.document.createElement('link');
       canonical.rel = 'canonical';
-      this.document.head.append(canonical);
+      this.document.head.appendChild(canonical);
     }
 
     canonical.href = canonicalUrl;
@@ -146,6 +146,6 @@ export class Landing {
     this.structuredDataScript = this.document.createElement('script');
     this.structuredDataScript.type = 'application/ld+json';
     this.structuredDataScript.textContent = JSON.stringify(structuredData);
-    this.document.head.append(this.structuredDataScript);
+    this.document.head.appendChild(this.structuredDataScript);
   }
 }
