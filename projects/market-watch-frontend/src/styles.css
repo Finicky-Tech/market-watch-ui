@@ -41,6 +41,7 @@
   --color-info-solid:#235d8f;
   --color-info-on-solid:#ffffff;
   color-scheme: light;
+  font-synthesis-style: none;
 }
 
 /* Dark values. Set data-theme="dark" on <html>. See references/tokens.md for the head script. */
@@ -77,6 +78,7 @@
   --color-info-solid:#74b4e8;
   --color-info-on-solid:#181617;
   color-scheme: dark;
+  --font-sans: "Andika", system-ui, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 }
 
 /* Remove Tailwind's default palette so palette classes cannot be used. */
@@ -139,6 +141,29 @@
     }
   }
 }
+
+@font-face {
+  font-family: "Andika";
+  src: url("/fonts/Andika/Andika-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("/fonts/Andika/Andika-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("/fonts/Andika/Andika-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 
 body {
   background-color: var(--color-bg-canvas);
