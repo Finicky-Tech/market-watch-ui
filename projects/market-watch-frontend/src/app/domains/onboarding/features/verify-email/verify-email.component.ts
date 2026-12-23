@@ -62,7 +62,7 @@ export class VerifyEmail {
         next: () => {
           this.resending.set(false);
           this.signupEmailSession.set(resendEmail);
-          void this.router.navigate(['/auth/check-email']);
+          void this.router.navigate(['/auth/signup']);
         },
         error: (error: HttpErrorResponse) => {
           this.resending.set(false);
@@ -85,6 +85,7 @@ export class VerifyEmail {
             response.data.userId,
             response.data.accessToken,
             response.data.refreshToken,
+            response.data.onboardingCompletedAt,
           );
           this.signupEmailSession.clear();
           void this.router.navigate(['/dashboard']);

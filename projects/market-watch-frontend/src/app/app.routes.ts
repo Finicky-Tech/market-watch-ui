@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
+import { onboardingGuard } from './domains/onboarding/utils/onboarding.guard';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'auth/signin',
+    canActivate: [onboardingGuard],
+    redirectTo: 'dashboard',
   },
   {
     path: 'auth',
@@ -37,6 +39,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
+    canActivate: [onboardingGuard],
     children: [
       {
         path: 'profile/addresses',
@@ -44,6 +47,57 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./domains/user/user-address/features/address-submission/address-submission.component').then(
             (module) => module.AddressSubmission,
+          ),
+      },
+    ],
+  },
+  {
+    path: 'onboarding',
+    canActivate: [onboardingGuard],
+    children: [
+      {
+        path: 'review-consent',
+        title: 'Market Watch | Review consent',
+        data: { title: 'Review consent' },
+        loadComponent: () =>
+          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
+            (module) => module.OnboardingShell,
+          ),
+      },
+      {
+        path: 'type',
+        title: 'Market Watch | Tell us about you',
+        data: { title: 'Tell us about you' },
+        loadComponent: () =>
+          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
+            (module) => module.OnboardingShell,
+          ),
+      },
+      {
+        path: 'student-details',
+        title: 'Market Watch | Student details',
+        data: { title: 'Student details' },
+        loadComponent: () =>
+          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
+            (module) => module.OnboardingShell,
+          ),
+      },
+      {
+        path: 'home-address',
+        title: 'Market Watch | Home address',
+        data: { title: 'Home address' },
+        loadComponent: () =>
+          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
+            (module) => module.OnboardingShell,
+          ),
+      },
+      {
+        path: 'profile-details',
+        title: 'Market Watch | Your details',
+        data: { title: 'Your details' },
+        loadComponent: () =>
+          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
+            (module) => module.OnboardingShell,
           ),
       },
     ],

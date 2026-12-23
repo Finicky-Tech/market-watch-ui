@@ -67,6 +67,13 @@ export class Signup implements OnDestroy {
     });
   });
 
+  constructor() {
+    if (this.signupEmailSession.get()) {
+      this.checkEmailVisible.set(true);
+      this.startCountdown();
+    }
+  }
+
   ngOnDestroy(): void {
     this.countdownSubscription?.unsubscribe();
   }

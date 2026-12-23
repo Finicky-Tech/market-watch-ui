@@ -1,12 +1,13 @@
+import '@angular/compiler';
 import { routes } from './app.routes';
 import { describe, expect, it } from 'vitest';
 
 describe('routes', () => {
-  it('redirects the app root to sign-in', () => {
+  it('routes the app root through onboarding', () => {
     expect(routes[0]).toMatchObject({
       path: '',
       pathMatch: 'full',
-      redirectTo: 'auth/signin',
+      redirectTo: 'dashboard',
     });
   });
 

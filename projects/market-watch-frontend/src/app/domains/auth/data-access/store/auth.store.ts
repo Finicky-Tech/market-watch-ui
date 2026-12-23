@@ -20,12 +20,14 @@ interface AuthState {
   user: string | null;
   status: AuthStatus;
   error: string | null;
+  onboardingCompletedAt: string | null;
 }
 
 const initialState: AuthState = {
   user: null,
   status: AuthStatusEnum.IDLE,
   error: null,
+  onboardingCompletedAt: null,
 };
 
 function getApiErrorMessage(error: unknown): string | null {
@@ -58,12 +60,18 @@ export const AuthStore = signalStore(
 
   withMethods(
     (store, authService = inject(AuthService), tokenStorage = inject(TokenStorage)) => ({
-      setVerifiedSession(userId: string, accessToken: string, refreshToken: string) {
+      setVerifiedSession(
+        userId: string,
+        accessToken: string,
+        refreshToken: string,
+        onboardingCompletedAt: string | null = null,
+      ) {
         tokenStorage.setTokens(accessToken, refreshToken);
         patchState(store, {
           user: userId,
           status: AuthStatusEnum.AUTHENTICATED,
           error: null,
+          onboardingCompletedAt,
         });
       },
 
@@ -89,6 +97,7 @@ export const AuthStore = signalStore(
                     user: response.data.user.id,
                     status: AuthStatusEnum.AUTHENTICATED,
                     error: null,
+                    onboardingCompletedAt: response.data.onboardingCompletedAt,
                   });
                 },
                 error: (err: HttpErrorResponse) => {
