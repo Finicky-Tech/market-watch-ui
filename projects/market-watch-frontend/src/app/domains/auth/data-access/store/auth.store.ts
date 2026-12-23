@@ -58,12 +58,21 @@ export const AuthStore = signalStore(
 
   withMethods(
     (store, authService = inject(AuthService), tokenStorage = inject(TokenStorage)) => ({
+      setVerifiedSession(userId: string, accessToken: string, refreshToken: string) {
+        tokenStorage.setTokens(accessToken, refreshToken);
+        patchState(store, {
+          user: userId,
+          status: AuthStatusEnum.AUTHENTICATED,
+          error: null,
+        });
+      },
+
       logout() {
         tokenStorage.clearTokens();
         patchState(store, initialState);
       },
 
-      login: rxMethod<{email: string, password: string}>(
+      login: rxMethod<{ email: string; password: string }>(
         pipe(
           tap(() =>
             patchState(store, { status: AuthStatusEnum.AUTHENTICATING, error: null }),

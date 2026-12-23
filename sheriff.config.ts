@@ -33,6 +33,7 @@ export const config: SheriffConfig = {
   depRules: {
     root: anyTag,
     'domain:*': [sameTag, 'domain:shared', 'root'],
+    'domain:onboarding': [sameTag, 'domain:auth', 'domain:user', 'domain:shared', 'root'],
     'type:feature': [
       sameTag,
       'type:ui',

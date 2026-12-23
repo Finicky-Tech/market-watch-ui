@@ -1,5 +1,6 @@
 import { Service } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Observable, of, throwError } from 'rxjs';
 import { ApiSuccessResponse } from '../../../../shared/data-access/interfaces/api.model';
 import {
   UserStatusEnum,
@@ -80,7 +81,54 @@ export class MockOnboardingService implements OnboardingApiPort {
   }
 
   verifyEmail(request: VerifyEmailRequest): Observable<VerifyEmailResponse> {
-    void request;
+    if (request.token === 'expired') {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 410,
+            error: {
+              success: false,
+              statusCode: 410,
+              message: 'This link has expired.',
+              data: null,
+              timestamp: new Date().toISOString(),
+              error: { name: 'VerificationExpired' },
+            },
+          }),
+      );
+    }
+    if (request.token === 'used') {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 409,
+            error: {
+              success: false,
+              statusCode: 409,
+              message: 'This link has already been used.',
+              data: null,
+              timestamp: new Date().toISOString(),
+              error: { name: 'VerificationUsed' },
+            },
+          }),
+      );
+    }
+    if (!request.token || request.token === 'invalid') {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 400,
+            error: {
+              success: false,
+              statusCode: 400,
+              message: 'This link is not valid.',
+              data: null,
+              timestamp: new Date().toISOString(),
+              error: { name: 'VerificationInvalid' },
+            },
+          }),
+      );
+    }
     return of(
       envelope({
         accessToken: 'mock-access-token',

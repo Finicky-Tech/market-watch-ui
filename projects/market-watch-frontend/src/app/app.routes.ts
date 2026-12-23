@@ -13,8 +13,16 @@ export const routes: Routes = [
         path: 'signup',
         title: 'Market Watch | Create your User Account',
         loadComponent: () =>
-          import('./domains/user/users/features/user-registration/user-registration.component').then(
-            (module) => module.UserRegistration,
+          import('./domains/onboarding/features/signup/signup.component').then(
+            (module) => module.Signup,
+          ),
+      },
+      {
+        path: 'verify-email',
+        title: 'Market Watch | Confirming your email',
+        loadComponent: () =>
+          import('./domains/onboarding/features/verify-email/verify-email.component').then(
+            (module) => module.VerifyEmail,
           ),
       },
       {

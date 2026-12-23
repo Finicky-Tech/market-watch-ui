@@ -11,6 +11,7 @@ import { initialOnboardingState, OnboardingState } from './onboarding-state';
 import { resolveOnboardingStep } from '../../utils/onboarding-next-step';
 
 export const OnboardingStore = signalStore(
+  { providedIn: 'root' },
   withState(initialOnboardingState),
   withComputed(({ snapshot }) => ({
     nextStep: computed(() => resolveOnboardingStep(snapshot())),
