@@ -12,6 +12,8 @@ import {
 } from '@angular/forms/signals';
 import { ONBOARDING_API } from '../../data-access/api/onboarding.api';
 import { OnboardingStore } from '../../data-access/store/onboarding-store';
+import { environment } from '../../../../../environments/environment';
+import { PlanOfferSession } from '../../utils/plan-offer-session';
 
 interface ProfileFormValue {
   firstName: string;
@@ -30,6 +32,7 @@ export class ProfileDetails {
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly onboardingStore = inject(OnboardingStore);
+  private readonly planOfferSession = inject(PlanOfferSession);
 
   protected readonly submitting = signal(false);
   protected readonly serverError = signal<string | null>(null);
@@ -132,7 +135,12 @@ export class ProfileDetails {
             });
             this.onboardingStore.reset();
           }
-          void this.router.navigate(['/dashboard']);
+          if (environment.subscriptionsEnabled) {
+            this.planOfferSession.markAvailable();
+            void this.router.navigate(['/plans']);
+          } else {
+            void this.router.navigate(['/dashboard']);
+          }
         },
         error: (error: HttpErrorResponse) => {
           this.submitting.set(false);

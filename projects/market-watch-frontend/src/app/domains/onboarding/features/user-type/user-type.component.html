@@ -1,5 +1,7 @@
-<main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-8">
-  <section class="rounded-lg border border-line bg-surface p-5">
+<main
+  class="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-3xl flex-col px-4 py-8 sm:min-h-[calc(100dvh-6rem)]"
+>
+  <section class="flex flex-1 flex-col rounded-lg border border-line bg-surface p-5">
     <h1 class="text-heading font-bold text-ink">Tell us about you</h1>
 
     @if (serverError(); as error) {
@@ -11,11 +13,13 @@
       </p>
     }
 
-    <fieldset class="mt-6 flex flex-col gap-3">
-      <legend class="sr-only">Choose your shopping type</legend>
-
+    <div
+      role="radiogroup"
+      aria-label="Choose your shopping type"
+      class="mt-6 grid min-h-0 flex-1 grid-cols-1 grid-rows-2 gap-3 md:grid-cols-2 md:grid-rows-1"
+    >
       <label
-        class="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-line-strong p-4 text-ink"
+        class="flex h-full min-h-11 min-w-0 cursor-pointer items-center gap-3 rounded-md border border-line-strong p-4 text-ink"
         [class.bg-brand-tint]="selectedType() === 'REGULAR'"
       >
         <input
@@ -24,13 +28,13 @@
           value="REGULAR"
           [checked]="selectedType() === 'REGULAR'"
           (change)="selectType(UserTypeEnum.REGULAR)"
-          class="mt-1 size-5 shrink-0"
+          class="size-5 shrink-0"
         />
         <span class="font-semibold">I shop for myself or my household</span>
       </label>
 
       <label
-        class="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-line-strong p-4 text-ink"
+        class="flex h-full min-h-11 min-w-0 cursor-pointer items-center gap-3 rounded-md border border-line-strong p-4 text-ink"
         [class.bg-brand-tint]="selectedType() === 'STUDENT'"
       >
         <input
@@ -39,7 +43,7 @@
           value="STUDENT"
           [checked]="selectedType() === 'STUDENT'"
           (change)="selectType(UserTypeEnum.STUDENT)"
-          class="mt-1 size-5 shrink-0"
+          class="size-5 shrink-0"
         />
         <span>
           <span class="font-semibold">I'm a student</span>
@@ -48,7 +52,7 @@
           </span>
         </span>
       </label>
-    </fieldset>
+    </div>
 
     @if (switchingStudentToRegular()) {
       <p
@@ -68,13 +72,15 @@
       </p>
     }
 
-    <button
-      type="button"
-      [disabled]="selectedType() === null || submitting()"
-      (click)="submit()"
-      class="mt-6 min-h-12 w-full rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
-    >
-      {{ submitting() ? 'Saving…' : 'Continue' }}
-    </button>
+    <div class="mt-auto pt-6">
+      <button
+        type="button"
+        [disabled]="selectedType() === null || submitting()"
+        (click)="submit()"
+        class="min-h-12 w-full rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+      >
+        {{ submitting() ? 'Saving…' : 'Continue' }}
+      </button>
+    </div>
   </section>
 </main>

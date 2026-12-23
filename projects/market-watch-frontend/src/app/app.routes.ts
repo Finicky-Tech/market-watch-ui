@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { onboardingGuard } from './domains/onboarding/utils/onboarding.guard';
+import { planOfferGuard } from './domains/onboarding/utils/plan-offer.guard';
 
 export const routes: Routes = [
   {
@@ -35,6 +36,15 @@ export const routes: Routes = [
           ),
       },
     ],
+  },
+  {
+    path: 'plans',
+    canActivate: [planOfferGuard],
+    title: 'Market Watch | Choose a plan',
+    loadComponent: () =>
+      import('./domains/onboarding/features/plan-offer/plan-offer.component').then(
+        (module) => module.PlanOffer,
+      ),
   },
   {
     path: 'dashboard',
