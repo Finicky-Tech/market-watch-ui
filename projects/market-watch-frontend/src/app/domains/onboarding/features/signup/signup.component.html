@@ -36,20 +36,20 @@
 
       <div class="flex flex-col gap-2">
         <label for="signup-password" class="font-semibold text-ink">Password</label>
-        <div class="flex gap-2">
+        <div class="relative">
           <input
             id="signup-password"
             [type]="passwordVisible() ? 'text' : 'password'"
             autocomplete="new-password"
             [formField]="signupForm.password"
-            class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+            class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface py-2 pl-3 pr-16 text-base text-ink"
           />
           <button
             type="button"
             (click)="togglePasswordVisibility()"
             [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
             [attr.aria-pressed]="passwordVisible()"
-            class="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-semibold text-ink"
+            class="absolute inset-y-0 right-0 min-h-11 px-3 font-semibold text-ink"
           >
             {{ passwordVisible() ? 'Hide' : 'Show' }}
           </button>
@@ -63,23 +63,27 @@
         }
       </div>
 
-      <fieldset class="flex flex-col gap-3">
+      <fieldset class="flex flex-col gap-1">
         <legend class="sr-only">Account consent</legend>
 
-        <label class="flex min-h-11 items-start gap-3 text-sm text-ink">
+        <label
+          class="flex min-h-11 items-center gap-3 py-1 text-sm leading-tight text-ink"
+        >
           <input
             type="checkbox"
             [formField]="signupForm.confirmedAge"
-            class="mt-1 size-5 border-line-strong"
+            class="size-5 shrink-0 border-line-strong"
           />
           <span>I confirm I am 18 or older</span>
         </label>
 
-        <label class="flex min-h-11 items-start gap-3 text-sm text-ink">
+        <label
+          class="flex min-h-11 items-center gap-3 py-1 text-sm leading-tight text-ink"
+        >
           <input
             type="checkbox"
             [formField]="signupForm.acceptedTerms"
-            class="mt-1 size-5 border-line-strong"
+            class="size-5 shrink-0 border-line-strong"
           />
           <span>
             I agree to the
@@ -89,11 +93,13 @@
           </span>
         </label>
 
-        <label class="flex min-h-11 items-start gap-3 text-sm text-ink">
+        <label
+          class="flex min-h-11 items-center gap-3 py-1 text-sm leading-tight text-ink"
+        >
           <input
             type="checkbox"
             [formField]="signupForm.acceptedPrivacy"
-            class="mt-1 size-5 border-line-strong"
+            class="size-5 shrink-0 border-line-strong"
           />
           <span>
             I acknowledge the
