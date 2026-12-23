@@ -60,8 +60,8 @@ export const routes: Routes = [
         title: 'Market Watch | Review consent',
         data: { title: 'Review consent' },
         loadComponent: () =>
-          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
-            (module) => module.OnboardingShell,
+          import('./domains/onboarding/features/review-consent/review-consent.component').then(
+            (module) => module.ReviewConsent,
           ),
       },
       {
@@ -69,8 +69,8 @@ export const routes: Routes = [
         title: 'Market Watch | Tell us about you',
         data: { title: 'Tell us about you' },
         loadComponent: () =>
-          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
-            (module) => module.OnboardingShell,
+          import('./domains/onboarding/features/user-type/user-type.component').then(
+            (module) => module.UserType,
           ),
       },
       {
@@ -96,8 +96,8 @@ export const routes: Routes = [
         title: 'Market Watch | Your details',
         data: { title: 'Your details' },
         loadComponent: () =>
-          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
-            (module) => module.OnboardingShell,
+          import('./domains/onboarding/features/profile-details/profile-details.component').then(
+            (module) => module.ProfileDetails,
           ),
       },
     ],

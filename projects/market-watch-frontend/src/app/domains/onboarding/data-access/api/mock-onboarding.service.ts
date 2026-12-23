@@ -196,6 +196,46 @@ export class MockOnboardingService implements OnboardingApiPort {
   }
 
   completeOnboarding(userId: string): Observable<CompleteOnboardingResponse> {
+    const missing: string[] = [];
+    if (!this.snapshot.type) {
+      missing.push('type');
+    }
+    if (
+      this.snapshot.type === UserTypeEnum.REGULAR &&
+      !this.snapshot.onboarding.hasHomeAddress
+    ) {
+      missing.push('address');
+    }
+    if (
+      this.snapshot.type === UserTypeEnum.STUDENT &&
+      !this.snapshot.onboarding.hasStudentProfile
+    ) {
+      missing.push('studentProfile');
+    }
+    if (
+      !this.snapshot.firstName ||
+      !this.snapshot.lastName ||
+      !this.snapshot.phoneNumber
+    ) {
+      missing.push('profile');
+    }
+    if (missing.length > 0) {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 422,
+            error: {
+              success: false,
+              statusCode: 422,
+              message: `Missing onboarding details: ${missing.join(', ')}`,
+              data: null,
+              timestamp: new Date().toISOString(),
+              error: { name: 'UnprocessableOnboarding' },
+            },
+          }),
+      );
+    }
+
     const completedAt = new Date().toISOString();
     this.snapshot = {
       ...this.snapshot,

@@ -1,0 +1,62 @@
+<main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-8">
+  <section class="rounded-lg border border-line bg-surface p-5">
+    <h1 class="text-heading font-bold text-ink">Review consent</h1>
+    <p class="mt-2 text-base text-ink-muted">Confirm the terms before continuing.</p>
+
+    @if (serverError(); as error) {
+      <p
+        class="mt-4 rounded-md border border-error-line bg-error-tint p-3 text-sm text-error-text"
+        role="alert"
+      >
+        {{ error }}
+      </p>
+    }
+
+    <form novalidate (submit)="submit($event)" class="mt-6 flex flex-col gap-1">
+      <label class="flex min-h-11 items-center gap-3 py-1 text-sm leading-tight text-ink">
+        <input
+          type="checkbox"
+          [formField]="consentForm.confirmedAge"
+          class="size-5 shrink-0 border-line-strong"
+        />
+        <span>I confirm I am 18 or older</span>
+      </label>
+
+      <label class="flex min-h-11 items-center gap-3 py-1 text-sm leading-tight text-ink">
+        <input
+          type="checkbox"
+          [formField]="consentForm.acceptedTerms"
+          class="size-5 shrink-0 border-line-strong"
+        />
+        <span>
+          I agree to the
+          <a href="/terms" target="_blank" rel="noopener" class="underline">
+            Market Watch Terms of Use
+          </a>
+        </span>
+      </label>
+
+      <label class="flex min-h-11 items-center gap-3 py-1 text-sm leading-tight text-ink">
+        <input
+          type="checkbox"
+          [formField]="consentForm.acceptedPrivacy"
+          class="size-5 shrink-0 border-line-strong"
+        />
+        <span>
+          I acknowledge the
+          <a href="/privacy" target="_blank" rel="noopener" class="underline">
+            Market Watch Privacy Policy
+          </a>
+        </span>
+      </label>
+
+      <button
+        type="submit"
+        [disabled]="!consentForm().valid() || submitting()"
+        class="mt-4 min-h-12 rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+      >
+        {{ submitting() ? 'Saving…' : 'Continue' }}
+      </button>
+    </form>
+  </section>
+</main>

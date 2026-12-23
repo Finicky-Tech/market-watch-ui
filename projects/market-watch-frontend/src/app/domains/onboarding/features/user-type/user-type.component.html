@@ -1,0 +1,80 @@
+<main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-8">
+  <section class="rounded-lg border border-line bg-surface p-5">
+    <h1 class="text-heading font-bold text-ink">Tell us about you</h1>
+
+    @if (serverError(); as error) {
+      <p
+        class="mt-4 rounded-md border border-error-line bg-error-tint p-3 text-sm text-error-text"
+        role="alert"
+      >
+        {{ error }}
+      </p>
+    }
+
+    <fieldset class="mt-6 flex flex-col gap-3">
+      <legend class="sr-only">Choose your shopping type</legend>
+
+      <label
+        class="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-line-strong p-4 text-ink"
+        [class.bg-brand-tint]="selectedType() === 'REGULAR'"
+      >
+        <input
+          type="radio"
+          name="user-type"
+          value="REGULAR"
+          [checked]="selectedType() === 'REGULAR'"
+          (change)="selectType(UserTypeEnum.REGULAR)"
+          class="mt-1 size-5 shrink-0"
+        />
+        <span class="font-semibold">I shop for myself or my household</span>
+      </label>
+
+      <label
+        class="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-line-strong p-4 text-ink"
+        [class.bg-brand-tint]="selectedType() === 'STUDENT'"
+      >
+        <input
+          type="radio"
+          name="user-type"
+          value="STUDENT"
+          [checked]="selectedType() === 'STUDENT'"
+          (change)="selectType(UserTypeEnum.STUDENT)"
+          class="mt-1 size-5 shrink-0"
+        />
+        <span>
+          <span class="font-semibold">I'm a student</span>
+          <span class="block text-sm text-ink-muted">
+            Enrolled at a Nigerian university, polytechnic or college
+          </span>
+        </span>
+      </label>
+    </fieldset>
+
+    @if (switchingStudentToRegular()) {
+      <p
+        class="mt-4 rounded-md border border-warning-line bg-warning-tint p-3 text-sm text-warning-text"
+        role="status"
+      >
+        Switching to regular will remove your student details.
+      </p>
+    }
+
+    @if (legacyAddressWarning()) {
+      <p
+        class="mt-4 rounded-md border border-warning-line bg-warning-tint p-3 text-sm text-warning-text"
+        role="status"
+      >
+        Your existing home address will be replaced if you continue as a student.
+      </p>
+    }
+
+    <button
+      type="button"
+      [disabled]="selectedType() === null || submitting()"
+      (click)="submit()"
+      class="mt-6 min-h-12 w-full rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+    >
+      {{ submitting() ? 'Saving…' : 'Continue' }}
+    </button>
+  </section>
+</main>
