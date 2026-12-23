@@ -5,7 +5,6 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    canActivate: [onboardingGuard],
     redirectTo: 'dashboard',
   },
   {

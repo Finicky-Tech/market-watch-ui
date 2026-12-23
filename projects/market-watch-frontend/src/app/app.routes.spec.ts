@@ -9,6 +9,7 @@ describe('routes', () => {
       pathMatch: 'full',
       redirectTo: 'dashboard',
     });
+    expect(routes[0].canActivate).toBeUndefined();
   });
 
   it('includes the signup and verification routes', () => {
