@@ -31,12 +31,16 @@ export const onboardingGuard: CanActivateFn = async (
     return router.createUrlTree(['/auth/signin']);
   }
 
-  const snapshot = await firstValueFrom(
-    api.getSnapshot(userId).pipe(
-      map((response) => response.data),
-      catchError(() => of(null)),
-    ),
-  );
+  const cachedSnapshot = onboardingStore.snapshot();
+  const snapshot =
+    cachedSnapshot?.id === userId
+      ? cachedSnapshot
+      : await firstValueFrom(
+          api.getSnapshot(userId).pipe(
+            map((response) => response.data),
+            catchError(() => of(null)),
+          ),
+        );
 
   if (!snapshot) {
     authStore.logout();

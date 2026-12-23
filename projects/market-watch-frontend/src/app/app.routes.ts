@@ -43,9 +43,10 @@ export const routes: Routes = [
       {
         path: 'profile/addresses',
         title: 'Market Watch | Add your Home Address',
+        data: { onboardingMode: false },
         loadComponent: () =>
-          import('./domains/user/user-address/features/address-submission/address-submission.component').then(
-            (module) => module.AddressSubmission,
+          import('./domains/onboarding/features/home-address/home-address.component').then(
+            (module) => module.OnboardingHomeAddress,
           ),
       },
     ],
@@ -77,17 +78,17 @@ export const routes: Routes = [
         title: 'Market Watch | Student details',
         data: { title: 'Student details' },
         loadComponent: () =>
-          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
-            (module) => module.OnboardingShell,
+          import('./domains/onboarding/features/student-details/student-details.component').then(
+            (module) => module.StudentDetails,
           ),
       },
       {
         path: 'home-address',
         title: 'Market Watch | Home address',
-        data: { title: 'Home address' },
+        data: { title: 'Home address', onboardingMode: true },
         loadComponent: () =>
-          import('./domains/onboarding/features/onboarding-shell/onboarding-shell.component').then(
-            (module) => module.OnboardingShell,
+          import('./domains/onboarding/features/home-address/home-address.component').then(
+            (module) => module.OnboardingHomeAddress,
           ),
       },
       {

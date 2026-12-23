@@ -19,4 +19,12 @@ describe('routes', () => {
     expect(authChildren.map((route) => route.path)).toContain('signup');
     expect(authChildren.map((route) => route.path)).toContain('verify-email');
   });
+
+  it('routes student and home-address steps to onboarding features', () => {
+    const onboardingRoute = routes.find((route) => route.path === 'onboarding');
+    const onboardingChildren = onboardingRoute?.children ?? [];
+
+    expect(onboardingChildren.map((route) => route.path)).toContain('student-details');
+    expect(onboardingChildren.map((route) => route.path)).toContain('home-address');
+  });
 });

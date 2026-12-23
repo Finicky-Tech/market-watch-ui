@@ -1,0 +1,190 @@
+<main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-8">
+  <section class="rounded-lg border border-line bg-surface p-5">
+    <a
+      routerLink="/onboarding/type"
+      class="inline-flex min-h-11 items-center font-semibold text-ink underline"
+    >
+      Back
+    </a>
+    <h1 class="mt-4 text-heading font-bold text-ink">Student details</h1>
+
+    @if (replacingAddress) {
+      <p
+        class="mt-4 rounded-md border border-warning-line bg-warning-tint p-3 text-sm text-warning-text"
+        role="status"
+      >
+        Your existing home address will be replaced with your student residence.
+      </p>
+    }
+
+    @if (serverError(); as error) {
+      <p
+        class="mt-4 rounded-md border border-error-line bg-error-tint p-3 text-sm text-error-text"
+        role="alert"
+      >
+        {{ error }}
+      </p>
+    }
+
+    <form novalidate (submit)="submit($event)" class="mt-6 flex flex-col gap-5">
+      <div class="flex flex-col gap-2">
+        <label for="student-date-of-birth" class="font-semibold text-ink"
+          >Date of birth</label
+        >
+        <input
+          id="student-date-of-birth"
+          type="date"
+          [max]="latestBirthDate"
+          [formField]="studentForm.dateOfBirth"
+          (input)="ageError.set(false)"
+          class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+          [attr.aria-describedby]="
+            ageError() ||
+            (studentForm.dateOfBirth().touched() && studentForm.dateOfBirth().invalid())
+              ? 'student-age-help student-dob-error'
+              : 'student-age-help'
+          "
+        />
+        <p id="student-age-help" class="text-sm text-ink-muted">
+          You must be 18 or older.
+        </p>
+        @if (ageError()) {
+          <p id="student-dob-error" class="text-sm text-error-text" role="alert">
+            You must be 18 or older to join as a student.
+          </p>
+        } @else if (
+          studentForm.dateOfBirth().touched() && studentForm.dateOfBirth().invalid()
+        ) {
+          <p id="student-dob-error" class="text-sm text-error-text" role="alert">
+            {{ studentForm.dateOfBirth().errors()[0]?.message }}
+          </p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="student-school" class="font-semibold text-ink">School</label>
+        <input
+          id="student-school"
+          type="text"
+          autocomplete="organization"
+          [value]="schoolQuery()"
+          (input)="onSchoolInputEvent($event)"
+          class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+          aria-describedby="school-help"
+          aria-controls="school-options"
+          [attr.aria-expanded]="institutionOptions().length > 0 ? 'true' : 'false'"
+        />
+        <p id="school-help" class="text-sm text-ink-muted">
+          Search and choose your university, polytechnic or college.
+        </p>
+        @if (institutionsLoading()) {
+          <p class="text-sm text-ink-muted" role="status">Searching schools…</p>
+        }
+        @if (institutionsError()) {
+          <p class="text-sm text-error-text" role="alert">
+            We could not load schools. Please edit your search and try again.
+          </p>
+        }
+        @if (institutionOptions().length > 0) {
+          <ul id="school-options" class="flex flex-col gap-1">
+            @for (institution of institutionOptions(); track institution.id) {
+              <li>
+                <button
+                  type="button"
+                  (click)="chooseInstitution(institution)"
+                  class="min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-left text-base text-ink"
+                >
+                  {{ institution.name }}
+                  <span class="text-sm text-ink-muted">({{ institution.state }})</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      @if (selectedInstitution()) {
+        <div class="flex flex-col gap-2">
+          <label for="student-market" class="font-semibold text-ink"
+            >Nearest market</label
+          >
+          @if (marketsLoading()) {
+            <p class="text-sm text-ink-muted" role="status">Loading nearby markets…</p>
+          } @else if (marketsError()) {
+            <p class="text-sm text-error-text" role="alert">
+              We could not load nearby markets.
+            </p>
+            <button
+              type="button"
+              (click)="retryMarkets()"
+              class="min-h-11 self-start font-semibold text-ink underline"
+            >
+              Try again
+            </button>
+          } @else if (marketOptions().length === 0 && marketsLoaded()) {
+            <p class="text-sm text-ink-muted">
+              No markets are listed for this school. You can continue without one.
+            </p>
+          } @else {
+            <select
+              id="student-market"
+              [value]="selectedMarket()?.id ?? ''"
+              (change)="onMarketChange($event)"
+              class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+            >
+              <option value="" disabled>Select a nearby market</option>
+              @for (market of marketOptions(); track market.id) {
+                <option [value]="market.id">
+                  {{ market.name }} — {{ market.localGovernment }}
+                </option>
+              }
+            </select>
+          }
+        </div>
+      }
+
+      <div class="flex flex-col gap-2">
+        <label for="student-residence" class="font-semibold text-ink"
+          >Residence name</label
+        >
+        <input
+          id="student-residence"
+          type="text"
+          autocomplete="address-line1"
+          placeholder="For example, Abuja Hostel"
+          [formField]="studentForm.residenceName"
+          [attr.aria-describedby]="
+            studentForm.residenceName().touched() && studentForm.residenceName().invalid()
+              ? 'student-residence-error'
+              : null
+          "
+          class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+        />
+        @if (
+          studentForm.residenceName().touched() && studentForm.residenceName().invalid()
+        ) {
+          <ul id="student-residence-error" class="text-sm text-error-text">
+            @for (error of studentForm.residenceName().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="
+          !studentForm().valid() ||
+          !selectedInstitution() ||
+          !marketsLoaded() ||
+          marketsError() ||
+          (marketOptions().length > 0 && !selectedMarket()) ||
+          submitting()
+        "
+        class="min-h-12 rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+      >
+        {{ submitting() ? 'Saving…' : 'Continue' }}
+      </button>
+    </form>
+  </section>
+</main>

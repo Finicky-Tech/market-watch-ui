@@ -67,6 +67,7 @@ export const AuthStore = signalStore(
         onboardingCompletedAt: string | null = null,
       ) {
         tokenStorage.setTokens(accessToken, refreshToken);
+        tokenStorage.setUserId(userId);
         patchState(store, {
           user: userId,
           status: AuthStatusEnum.AUTHENTICATED,
@@ -93,6 +94,7 @@ export const AuthStore = signalStore(
                     response.data.accessToken,
                     response.data.refreshToken,
                   );
+                  tokenStorage.setUserId(response.data.user.id);
                   patchState(store, {
                     user: response.data.user.id,
                     status: AuthStatusEnum.AUTHENTICATED,
@@ -121,8 +123,13 @@ export const AuthStore = signalStore(
   withHooks({
     onInit(store, tokenStorage = inject(TokenStorage)) {
       const hasToken = !!tokenStorage.getAccessToken();
+      const userId = tokenStorage.getUserId();
+      if (hasToken && !userId) {
+        tokenStorage.clearTokens();
+      }
       patchState(store, {
-        status: hasToken ? AuthStatusEnum.AUTHENTICATED : AuthStatusEnum.IDLE,
+        user: hasToken && userId ? userId : null,
+        status: hasToken && userId ? AuthStatusEnum.AUTHENTICATED : AuthStatusEnum.IDLE,
       });
     },
   }),

@@ -83,7 +83,19 @@ export class ProfileDetails {
       })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => this.completeOnboarding(userId),
+        next: () => {
+          const snapshot = this.onboardingStore.snapshot();
+          if (snapshot) {
+            this.onboardingStore.setSnapshot({
+              ...snapshot,
+              firstName: value.firstName.trim(),
+              middleName: middleName || null,
+              lastName: value.lastName.trim(),
+              phoneNumber: value.phoneNumber.trim(),
+            });
+          }
+          this.completeOnboarding(userId);
+        },
         error: (error: HttpErrorResponse) => {
           this.submitting.set(false);
           if (error.status === 409) {
