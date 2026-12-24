@@ -25,6 +25,7 @@ export interface SignInUserRequestPayload {
 export interface SignInUserResponse {
   accessToken: string;
   refreshToken: string;
+  onboardingCompletedAt: string | null;
   user: {
     id: string;
     email: string;

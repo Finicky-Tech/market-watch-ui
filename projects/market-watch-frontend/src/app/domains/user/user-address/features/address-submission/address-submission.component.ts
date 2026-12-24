@@ -4,6 +4,8 @@ import {
   DestroyRef,
   inject,
   InjectionToken,
+  input,
+  output,
   resource,
   signal,
   untracked,
@@ -48,6 +50,8 @@ export const ADDRESS_SUBMISSION_MAPPER_TOKEN =
   ],
 })
 export class AddressSubmission {
+  readonly userId = input.required<string>();
+  readonly addressSaved = output();
   private readonly mapper = inject(ADDRESS_SUBMISSION_MAPPER_TOKEN);
   protected readonly userAddressService = inject(UserAddressService);
   private readonly destroyRef = inject(DestroyRef);
@@ -150,6 +154,15 @@ export class AddressSubmission {
       return;
     }
 
+    const userId = this.userId();
+    if (!userId) {
+      this.submissionState.set({
+        status: RequestStateEnum.ERROR,
+        error: null,
+      });
+      return;
+    }
+
     this.submissionState.set({
       status: RequestStateEnum.PENDING,
       error: null,
@@ -157,7 +170,7 @@ export class AddressSubmission {
 
     const apiValue = this.mapper(value);
     this.userAddressService
-      .submitAddress('01a12220-6db6-7250-b3ae-a72a00469e7f', apiValue)
+      .submitAddress(userId, apiValue)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
@@ -165,6 +178,7 @@ export class AddressSubmission {
             status: RequestStateEnum.SUCCESS,
             error: null,
           });
+          this.addressSaved.emit();
         },
         error: (error: unknown) => {
           this.submissionState.set({

@@ -50,6 +50,7 @@ describe('AddressSubmission', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(AddressSubmission);
+    fixture.componentRef.setInput('userId', 'user-1');
     component = fixture.componentInstance;
     await fixture.whenStable();
     fixture.detectChanges();
@@ -100,12 +101,14 @@ describe('AddressSubmission', () => {
   });
 
   it('subscribes to the address request and reflects its successful response', () => {
+    const addressSaved = vi.fn();
+    component.addressSaved.subscribe(addressSaved);
     component.onAddressFormSubmit(formValue);
     component.onAddressFormSubmit(formValue);
     fixture.detectChanges();
 
     expect(submitAddress).toHaveBeenCalledTimes(1);
-    expect(submitAddress).toHaveBeenCalledWith('01a0f33c-520e-7000-b1e3-2fc14bcdee20', {
+    expect(submitAddress).toHaveBeenCalledWith('user-1', {
       label: 'Home',
       country: 'Nigeria',
       state: 'Federal Capital Territory',
@@ -133,6 +136,7 @@ describe('AddressSubmission', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Address saved successfully.');
     expect(fixture.nativeElement.textContent).not.toContain('Submitting…');
+    expect(addressSaved).toHaveBeenCalledOnce();
   });
 
   it('shows the API error and allows the request to be retried', () => {

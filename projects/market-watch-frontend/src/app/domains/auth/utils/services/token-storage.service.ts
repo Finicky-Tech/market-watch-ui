@@ -7,6 +7,7 @@ export class TokenStorage {
 
   private readonly accessTokenKey = 'market-watch:access-token';
   private readonly refreshTokenKey = 'market-watch:refresh-token';
+  private readonly userIdKey = 'market-watch:user-id';
 
   getAccessToken(): string | null {
     return this.storage.getItem<string>(this.accessTokenKey);
@@ -14,6 +15,10 @@ export class TokenStorage {
 
   getRefreshToken(): string | null {
     return this.storage.getItem<string>(this.refreshTokenKey);
+  }
+
+  getUserId(): string | null {
+    return this.storage.getItem<string>(this.userIdKey);
   }
 
   getRefreshAndAccessTokens(): { accessToken: string; refreshToken: string } | null {
@@ -30,8 +35,13 @@ export class TokenStorage {
     this.storage.setItem(this.refreshTokenKey, refreshToken);
   }
 
+  setUserId(userId: string): void {
+    this.storage.setItem(this.userIdKey, userId);
+  }
+
   clearTokens(): void {
     this.storage.removeItem(this.accessTokenKey);
     this.storage.removeItem(this.refreshTokenKey);
+    this.storage.removeItem(this.userIdKey);
   }
 }

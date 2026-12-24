@@ -16,6 +16,13 @@ export enum UserStatusEnum {
 /** The type used wherever a user's status crosses the API boundary. */
 export type UserStatus = `${UserStatusEnum}`;
 
+export enum UserTypeEnum {
+  STUDENT = 'STUDENT',
+  REGULAR = 'REGULAR',
+}
+
+export type UserType = `${UserTypeEnum}`;
+
 /**
  * Session-identity shape, as currently held by `auth` domain
  */

@@ -20,12 +20,14 @@ interface AuthState {
   user: string | null;
   status: AuthStatus;
   error: string | null;
+  onboardingCompletedAt: string | null;
 }
 
 const initialState: AuthState = {
   user: null,
   status: AuthStatusEnum.IDLE,
   error: null,
+  onboardingCompletedAt: null,
 };
 
 function getApiErrorMessage(error: unknown): string | null {
@@ -58,12 +60,28 @@ export const AuthStore = signalStore(
 
   withMethods(
     (store, authService = inject(AuthService), tokenStorage = inject(TokenStorage)) => ({
+      setVerifiedSession(
+        userId: string,
+        accessToken: string,
+        refreshToken: string,
+        onboardingCompletedAt: string | null = null,
+      ) {
+        tokenStorage.setTokens(accessToken, refreshToken);
+        tokenStorage.setUserId(userId);
+        patchState(store, {
+          user: userId,
+          status: AuthStatusEnum.AUTHENTICATED,
+          error: null,
+          onboardingCompletedAt,
+        });
+      },
+
       logout() {
         tokenStorage.clearTokens();
         patchState(store, initialState);
       },
 
-      login: rxMethod<{email: string, password: string}>(
+      login: rxMethod<{ email: string; password: string }>(
         pipe(
           tap(() =>
             patchState(store, { status: AuthStatusEnum.AUTHENTICATING, error: null }),
@@ -76,10 +94,12 @@ export const AuthStore = signalStore(
                     response.data.accessToken,
                     response.data.refreshToken,
                   );
+                  tokenStorage.setUserId(response.data.user.id);
                   patchState(store, {
                     user: response.data.user.id,
                     status: AuthStatusEnum.AUTHENTICATED,
                     error: null,
+                    onboardingCompletedAt: response.data.onboardingCompletedAt,
                   });
                 },
                 error: (err: HttpErrorResponse) => {
@@ -103,8 +123,13 @@ export const AuthStore = signalStore(
   withHooks({
     onInit(store, tokenStorage = inject(TokenStorage)) {
       const hasToken = !!tokenStorage.getAccessToken();
+      const userId = tokenStorage.getUserId();
+      if (hasToken && !userId) {
+        tokenStorage.clearTokens();
+      }
       patchState(store, {
-        status: hasToken ? AuthStatusEnum.AUTHENTICATED : AuthStatusEnum.IDLE,
+        user: hasToken && userId ? userId : null,
+        status: hasToken && userId ? AuthStatusEnum.AUTHENTICATED : AuthStatusEnum.IDLE,
       });
     },
   }),

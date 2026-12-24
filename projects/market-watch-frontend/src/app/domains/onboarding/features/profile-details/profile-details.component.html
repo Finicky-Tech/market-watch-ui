@@ -1,0 +1,104 @@
+<main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-8">
+  <section class="rounded-lg border border-line bg-surface p-5">
+    <h1 class="text-heading font-bold text-ink">Your details</h1>
+
+    @if (serverError(); as error) {
+      <p
+        class="mt-4 rounded-md border border-error-line bg-error-tint p-3 text-sm text-error-text"
+        role="alert"
+      >
+        {{ error }}
+      </p>
+    }
+
+    <form novalidate (submit)="submit($event)" class="mt-6 flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <label for="first-name" class="font-semibold text-ink">First name</label>
+        <input
+          id="first-name"
+          type="text"
+          autocomplete="given-name"
+          [formField]="profileForm.firstName"
+          class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+        />
+        @if (profileForm.firstName().touched() && profileForm.firstName().invalid()) {
+          <ul class="text-sm text-error-text">
+            @for (error of profileForm.firstName().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="middle-name" class="font-semibold text-ink">
+          Middle name (optional)
+        </label>
+        <input
+          id="middle-name"
+          type="text"
+          autocomplete="additional-name"
+          [formField]="profileForm.middleName"
+          class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+        />
+        @if (
+          profileForm.middleName().touched() &&
+          profileModel().middleName &&
+          profileForm.middleName().invalid()
+        ) {
+          <ul class="text-sm text-error-text">
+            @for (error of profileForm.middleName().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="last-name" class="font-semibold text-ink">Last name</label>
+        <input
+          id="last-name"
+          type="text"
+          autocomplete="family-name"
+          [formField]="profileForm.lastName"
+          class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+        />
+        @if (profileForm.lastName().touched() && profileForm.lastName().invalid()) {
+          <ul class="text-sm text-error-text">
+            @for (error of profileForm.lastName().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="phone-number" class="font-semibold text-ink">Phone number</label>
+        <input
+          id="phone-number"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="08012345678"
+          [formField]="profileForm.phoneNumber"
+          class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+        />
+        @if (profileForm.phoneNumber().touched() && profileForm.phoneNumber().invalid()) {
+          <ul class="text-sm text-error-text">
+            @for (error of profileForm.phoneNumber().errors(); track error.kind) {
+              <li>{{ error.message }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="!profileForm().valid() || submitting()"
+        class="mt-2 min-h-12 rounded-md bg-brand px-4 font-semibold text-on-brand transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+      >
+        {{ submitting() ? 'Saving…' : 'Continue' }}
+      </button>
+    </form>
+  </section>
+</main>

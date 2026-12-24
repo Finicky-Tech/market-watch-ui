@@ -1,7 +1,7 @@
-import { Component, inject} from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { SigninForm } from '../../ui/signin-form/signin-form.component';
 import { AuthStore } from '../../data-access/store/auth.store';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-signin',
@@ -11,8 +11,17 @@ import { RouterLink } from '@angular/router';
 })
 export class Signin {
   protected readonly authStore = inject(AuthStore);
- 
-  protected onSignInFormSubmit(value: {email: string, password: string}): void {
+  private readonly router = inject(Router);
+
+  constructor() {
+    effect(() => {
+      if (this.authStore.isAuthenticated()) {
+        void this.router.navigate(['/dashboard']);
+      }
+    });
+  }
+
+  protected onSignInFormSubmit(value: { email: string; password: string }): void {
     this.authStore.login(value);
   }
 

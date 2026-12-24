@@ -1,0 +1,56 @@
+<main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-8">
+  <section class="rounded-lg border border-line bg-surface p-5">
+    @if (state() === 'confirming') {
+      <p class="text-base font-semibold text-ink" role="status">Confirming your email…</p>
+    } @else if (state() === 'expired') {
+      <h1 class="text-title font-bold text-ink">This link has expired.</h1>
+      <p class="mt-2 text-base text-ink-muted">
+        Enter your email and we'll send a new one.
+      </p>
+      <form novalidate (submit)="resend($event)" class="mt-6 flex flex-col gap-4">
+        <div class="flex flex-col gap-2">
+          <label for="resend-email" class="font-semibold text-ink">Email</label>
+          <input
+            id="resend-email"
+            type="email"
+            autocomplete="email"
+            [formField]="resendForm.email"
+            class="min-h-11 w-full rounded-md border-2 border-line-strong bg-surface px-3 text-base text-ink"
+          />
+        </div>
+        @if (resendError(); as error) {
+          <p
+            class="rounded-md border border-error-line bg-error-tint p-3 text-sm text-error-text"
+            role="alert"
+          >
+            {{ error }}
+          </p>
+        }
+        <button
+          type="submit"
+          [disabled]="!resendForm().valid() || resending()"
+          class="min-h-12 rounded-md bg-brand px-4 font-semibold text-on-brand disabled:opacity-60"
+        >
+          {{ resending() ? 'Resending…' : 'Resend' }}
+        </button>
+      </form>
+    } @else if (state() === 'used') {
+      <h1 class="text-title font-bold text-ink">This link has already been used.</h1>
+      <a
+        routerLink="/auth/signin"
+        class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand"
+      >
+        Log in
+      </a>
+    } @else {
+      <h1 class="text-title font-bold text-ink">This link isn't valid.</h1>
+      <p class="mt-2 text-base text-ink-muted">Request a new one to continue.</p>
+      <a
+        routerLink="/auth/signup"
+        class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand"
+      >
+        Request a new link
+      </a>
+    }
+  </section>
+</main>
